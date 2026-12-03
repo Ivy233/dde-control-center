@@ -211,7 +211,8 @@ void DisplayWorker::active()
 void DisplayWorker::saveChanges()
 {
     clearBackup();
-    m_displayInter->Save().waitForFinished();
+    if (!WQt::Utils::isTreeland())
+        m_displayInter->Save().waitForFinished();
     if (m_updateScale)
         setUiScale(m_currentScale);
     m_updateScale = false;
@@ -998,7 +999,9 @@ void DisplayWorker::clearBackup()
 
 void DisplayWorker::resetBackup()
 {
-    // TODO: can't use in treeland
+    if (WQt::Utils::isTreeland())
+        return;
+
     if (!m_displayConfig.isEmpty()) {
 
         QJsonDocument doc = QJsonDocument::fromJson(m_displayConfig.toLatin1());
