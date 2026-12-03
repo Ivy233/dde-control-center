@@ -77,6 +77,7 @@ public Q_SLOTS:
     void setAmbientLightAdjustBrightness(bool);
     void setCurrentFillMode(Monitor *mon, const QString fillMode);
     void setAutoBacklightEnabled(const bool value);
+    void setMaxBrightnessUnlimited(const bool value);
 
     void setConcatScreenMode(bool enable);
     void updateConcatScreenMode();

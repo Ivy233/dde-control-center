@@ -89,6 +89,9 @@ void DisplayModulePrivate::init()
     q_ptr->connect(m_model, &DisplayModel::adjustCCTmodeChanged, q_ptr, &DisplayModule::colorTemperatureModeChanged);
     q_ptr->connect(m_model, &DisplayModel::autoBacklightSupportedChanged, q_ptr, &DisplayModule::autoBacklightSupportedChanged);
     q_ptr->connect(m_model, &DisplayModel::autoBacklightEnabledChanged, q_ptr, &DisplayModule::autoBacklightEnabledChanged);
+    q_ptr->connect(m_model, &DisplayModel::curveMaxScaleChanged, q_ptr, &DisplayModule::curveMaxScaleChanged);
+    q_ptr->connect(m_model, &DisplayModel::maxBrightnessUnlimitedChanged, q_ptr, &DisplayModule::maxBrightnessUnlimitedChanged);
+    q_ptr->connect(m_model, &DisplayModel::requestSetMaxBrightnessUnlimited, m_worker, &DisplayWorker::setMaxBrightnessUnlimited);
     q_ptr->connect(m_model, &DisplayModel::builtinMonitorNameChanged, q_ptr, &DisplayModule::builtinMonitorNameChanged);
     q_ptr->connect(m_model, &DisplayModel::concatScreenModeChanged, q_ptr, &DisplayModule::isConcatScreenModeChanged);
     updateMonitorList();
@@ -680,6 +683,26 @@ void DisplayModule::setAutoBacklightEnabled(bool enabled)
     Q_D(DisplayModule);
     if (autoBacklightEnabled() != enabled) {
         Q_EMIT d->m_model->requestSetAutoBacklightEnable(enabled);
+    }
+}
+
+int DisplayModule::curveMaxScale() const
+{
+    Q_D(const DisplayModule);
+    return d->m_model->curveMaxScale();
+}
+
+bool DisplayModule::maxBrightnessUnlimited() const
+{
+    Q_D(const DisplayModule);
+    return d->m_model->maxBrightnessUnlimited();
+}
+
+void DisplayModule::setMaxBrightnessUnlimited(bool enabled)
+{
+    Q_D(DisplayModule);
+    if (maxBrightnessUnlimited() != enabled) {
+        Q_EMIT d->m_model->requestSetMaxBrightnessUnlimited(enabled);
     }
 }
 

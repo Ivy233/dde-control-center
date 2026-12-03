@@ -674,6 +674,22 @@ DccObject {
                 onClicked: dccData.autoBacklightEnabled = checked
             }
         }
+        DccObject {
+            accessibleId: "DisplayMaxBrightnessUnlimited"
+            name: "maxBrightnessUnlimited"
+            parentName: "display/brightnessGroup"
+            displayName: qsTr("Brightness Enhancement")
+            weight: 200 + brightnessGroup.getBuiltinScreenIndex() * 5 + 2
+            visible: dccData.curveMaxScale > 100 && brightnessGroup.getBuiltinScreenIndex() >= 0
+            backgroundType: DccObject.Normal
+            pageType: DccObject.Editor
+            onParentItemChanged: item => { if (item) { item.rightItemTopMargin = 6; item.rightItemBottomMargin = 6 } }
+            page: Switch {
+                Accessible.id: "DisplayMain_Switch_BrightnessEnhancement"
+                checked: dccData.maxBrightnessUnlimited
+                onClicked: dccData.maxBrightnessUnlimited = checked
+            }
+        }
     }
     DccObject {
         name: "screenGroup"
@@ -705,6 +721,22 @@ DccObject {
             page: Switch {
                 checked: dccData.autoBacklightEnabled
                 onClicked: dccData.autoBacklightEnabled = checked
+            }
+        }
+        DccObject {
+            accessibleId: "DisplayMaxBrightnessUnlimited_2"
+            name: "maxBrightnessUnlimited"
+            parentName: "display/screenGroup"
+            displayName: qsTr("Brightness Enhancement")
+            weight: 16
+            visible: dccData.curveMaxScale > 100 && screen.screenItems.length === 1 && screen.screenItems[0].name === dccData.builtinMonitorName
+            backgroundType: DccObject.Normal
+            pageType: DccObject.Editor
+            onParentItemChanged: item => { if (item) { item.rightItemTopMargin = 6; item.rightItemBottomMargin = 6 } }
+            page: Switch {
+                Accessible.id: "DisplayMain_Switch_BrightnessEnhancement_2"
+                checked: dccData.maxBrightnessUnlimited
+                onClicked: dccData.maxBrightnessUnlimited = checked
             }
         }
 

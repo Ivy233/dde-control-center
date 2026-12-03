@@ -30,6 +30,8 @@ class DisplayModule : public QObject
     Q_PROPERTY(QString customColorTempTimePeriod READ customColorTempTimePeriod WRITE setCustomColorTempTimePeriod NOTIFY customColorTempTimePeriodChanged FINAL)
     Q_PROPERTY(bool autoBacklightSupported READ autoBacklightSupported NOTIFY autoBacklightSupportedChanged FINAL)
     Q_PROPERTY(bool autoBacklightEnabled READ autoBacklightEnabled WRITE setAutoBacklightEnabled NOTIFY autoBacklightEnabledChanged FINAL)
+    Q_PROPERTY(int curveMaxScale READ curveMaxScale NOTIFY curveMaxScaleChanged FINAL)
+    Q_PROPERTY(bool maxBrightnessUnlimited READ maxBrightnessUnlimited WRITE setMaxBrightnessUnlimited NOTIFY maxBrightnessUnlimitedChanged FINAL)
     Q_PROPERTY(QString builtinMonitorName READ builtinMonitorName NOTIFY builtinMonitorNameChanged FINAL)
     Q_PROPERTY(bool screensFormRect READ screensFormRect NOTIFY screensFormRectChanged FINAL)
     Q_PROPERTY(bool isConcatScreenMode READ isConcatScreenMode NOTIFY isConcatScreenModeChanged FINAL)
@@ -61,6 +63,9 @@ public:
     bool autoBacklightSupported() const;
     bool autoBacklightEnabled() const;
     void setAutoBacklightEnabled(bool enabled);
+    int curveMaxScale() const;
+    bool maxBrightnessUnlimited() const;
+    void setMaxBrightnessUnlimited(bool enabled);
     QString builtinMonitorName() const;
     bool screensFormRect() const;
     bool isConcatScreenMode() const;
@@ -92,6 +97,8 @@ Q_SIGNALS:
     void wallpaperChanged();
     void autoBacklightSupportedChanged();
     void autoBacklightEnabledChanged();
+    void curveMaxScaleChanged();
+    void maxBrightnessUnlimitedChanged();
     void builtinMonitorNameChanged();
     void screensFormRectChanged();
     void isConcatScreenModeChanged();

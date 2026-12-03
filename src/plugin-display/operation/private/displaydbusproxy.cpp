@@ -74,6 +74,21 @@ void DisplayDBusProxy::setAutoBrightnessEnabled(bool enabled)
     m_dBusDisplayInter->setProperty("AutoBrightnessEnabled", enabled);
 }
 
+bool DisplayDBusProxy::maxBrightnessUnlimited()
+{
+    return qvariant_cast<bool>(m_dBusDisplayInter->property("MaxBrightnessUnlimited"));
+}
+
+void DisplayDBusProxy::setMaxBrightnessUnlimited(bool value)
+{
+    m_dBusDisplayInter->setProperty("MaxBrightnessUnlimited", value);
+}
+
+int DisplayDBusProxy::curveMaxScale()
+{
+    return qvariant_cast<int>(m_dBusDisplayInter->property("CurveMaxScale"));
+}
+
 QString DisplayDBusProxy::wallpaperURls() const
 {
     return qvariant_cast<QString>(m_dBusAppearanceInter->property("WallpaperURls"));
