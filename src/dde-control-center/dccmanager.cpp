@@ -628,6 +628,7 @@ void DccManager::show()
         return;
     }
     if (w->windowStates() == Qt::WindowMinimized || !w->isVisible()) {
+        w->setVisible(true);
         if (m_dconfig->value(MaximizedConfig, false).toBool())
             w->showMaximized();
         else
