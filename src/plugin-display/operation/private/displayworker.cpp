@@ -92,6 +92,8 @@ DisplayWorker::DisplayWorker(DisplayModel *model, QObject *parent, bool isSync)
         connect(m_displayInter, &DisplayDBusProxy::ScreenWidthChanged, model, &DisplayModel::setScreenWidth);
         connect(m_displayInter, &DisplayDBusProxy::DisplayModeChanged, model, &DisplayModel::setDisplayMode);
         connect(m_displayInter, &DisplayDBusProxy::MaxBacklightBrightnessChanged, model, &DisplayModel::setmaxBacklightBrightness);
+        connect(m_displayInter, &DisplayDBusProxy::MaxBrightnessUnlimitedChanged, model, &DisplayModel::setMaxBrightnessUnlimited);
+        connect(m_displayInter, &DisplayDBusProxy::CurveMaxScaleChanged, model, &DisplayModel::setCurveMaxScale);
         connect(m_displayInter, &DisplayDBusProxy::SupportColorTemperatureChanged, model, &DisplayModel::setRedshiftIsValid);
         connect(m_displayInter, &DisplayDBusProxy::ColorTemperatureEnabledChanged, model, &DisplayModel::setColorTemperatureEnabled);
         connect(m_displayInter, &DisplayDBusProxy::ColorTemperatureModeChanged, model, &DisplayModel::setAdjustCCTmode);
@@ -189,6 +191,8 @@ void DisplayWorker::active()
         m_model->setColorTemperature(toColorTempPos(m_displayInter->colorTemperatureManual()));
         m_model->setCustomColorTempTimePeriod(m_displayInter->customColorTempTimePeriod());
         m_model->setmaxBacklightBrightness(m_displayInter->maxBacklightBrightness());
+        m_model->setMaxBrightnessUnlimited(m_displayInter->maxBrightnessUnlimited());
+        m_model->setCurveMaxScale(m_displayInter->curveMaxScale());
         m_model->setAutoLightAdjustIsValid(m_displayInter->hasAmbientLightSensor());
 
         // 初始化自动亮度
@@ -1471,6 +1475,20 @@ void DisplayWorker::setAutoBacklightEnabled(const bool value)
         qCWarning(DdcDisplayWorker) << "Set auto brightness enabled failed, error: " << reply.error().message();
     } else {
         qCInfo(DdcDisplayWorker) << "Set `AutoBrightnessEnabled`, value: " << value;
+    }
+}
+
+void DisplayWorker::setMaxBrightnessUnlimited(const bool value)
+{
+    if (!m_displayInter)
+        return;
+
+    QDBusPendingReply<> reply = m_displayInter->setMaxBrightnessUnlimited(value);
+    reply.waitForFinished();
+    if (reply.isError()) {
+        qCWarning(DdcDisplayWorker) << "Set max brightness unlimited failed, error: " << reply.error().message();
+    } else {
+        qCInfo(DdcDisplayWorker) << "Set `MaxBrightnessUnlimited`, value: " << value;
     }
 }
 

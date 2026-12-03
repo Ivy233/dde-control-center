@@ -99,6 +99,13 @@ public:
     bool autoBrightnessEnabled();
     void setAutoBrightnessEnabled(bool enabled);
 
+    Q_PROPERTY(bool MaxBrightnessUnlimited READ maxBrightnessUnlimited WRITE setMaxBrightnessUnlimited NOTIFY MaxBrightnessUnlimitedChanged)
+    bool maxBrightnessUnlimited();
+    void setMaxBrightnessUnlimited(bool value);
+
+    Q_PROPERTY(int CurveMaxScale READ curveMaxScale NOTIFY CurveMaxScaleChanged)
+    int curveMaxScale();
+
     Q_PROPERTY(QString WallpaperURls READ wallpaperURls NOTIFY WallpaperURlsChanged FINAL)
     QString wallpaperURls() const;
 
@@ -174,6 +181,8 @@ Q_SIGNALS: // SIGNALS
     // auto brightness
     void AutoBrightnessSupportedChanged(bool value) const;
     void AutoBrightnessEnabledChanged(bool value) const;
+    void MaxBrightnessUnlimitedChanged(bool value) const;
+    void CurveMaxScaleChanged(int value) const;
     void WallpaperURlsChanged(const QString &value) const;
     void WorkspaceSwitched(int oldIndex,int newIndex);
 

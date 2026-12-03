@@ -71,6 +71,12 @@ public:
     inline bool autoBacklightEnabled() const { return m_autoBacklightEnabled; }
     void setAutoBacklightEnabled(bool enabled);
 
+    inline bool maxBrightnessUnlimited() const { return m_maxBrightnessUnlimited; }
+    void setMaxBrightnessUnlimited(bool enabled);
+
+    inline int curveMaxScale() const { return m_curveMaxScale; }
+    void setCurveMaxScale(int scale);
+
     inline QString builtinMonitorName() const { return m_builtinMonitorName; }
     void setBuiltinMonitorName(const QString &name);
 
@@ -124,6 +130,9 @@ Q_SIGNALS:
     void autoLightAdjustVaildChanged(bool isvalid) const;
     void autoBacklightSupportedChanged(bool supported) const;
     void autoBacklightEnabledChanged(bool enabled) const;
+    void maxBrightnessUnlimitedChanged(bool enabled) const;
+    void curveMaxScaleChanged(int scale) const;
+    void requestSetMaxBrightnessUnlimited(bool enabled) const;
     void builtinMonitorNameChanged(const QString &name) const;
     void requestSetAutoBacklightEnable(bool enabled) const;
     void touchscreenListChanged() const;
@@ -173,6 +182,8 @@ private:
     bool m_AutoLightAdjustIsValid {false};
     bool m_autoBacklightSupported {false};
     bool m_autoBacklightEnabled {false};
+    bool m_maxBrightnessUnlimited {false};
+    int m_curveMaxScale {0};
     QString m_builtinMonitorName;
     bool m_allowEnableMultiScaleRatio;
     bool m_resolutionRefreshEnable;

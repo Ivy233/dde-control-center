@@ -186,6 +186,22 @@ void DisplayModel::setAutoBacklightEnabled(bool enabled)
     Q_EMIT autoBacklightEnabledChanged(enabled);
 }
 
+void DisplayModel::setMaxBrightnessUnlimited(bool enabled)
+{
+    if (m_maxBrightnessUnlimited == enabled)
+        return;
+    m_maxBrightnessUnlimited = enabled;
+    Q_EMIT maxBrightnessUnlimitedChanged(m_maxBrightnessUnlimited);
+}
+
+void DisplayModel::setCurveMaxScale(int scale)
+{
+    if (m_curveMaxScale == scale)
+        return;
+    m_curveMaxScale = scale;
+    Q_EMIT curveMaxScaleChanged(m_curveMaxScale);
+}
+
 void DisplayModel::setBuiltinMonitorName(const QString &name)
 {
     if (m_builtinMonitorName == name)
