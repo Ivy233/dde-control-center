@@ -7,6 +7,7 @@
 #include "brightnessmodel.h"
 
 
+#include <dde-shell/xdgactivation.h>
 #include <DGuiApplicationHelper>
 
 #include <QDBusConnection>
@@ -79,8 +80,16 @@ void BrightnessItem::invokeMenuItem(const QString menuId, const bool checked)
     Q_UNUSED(checked);
 
     if (menuId == SETTINGS) {
-        QStringList args {"--by-user", "org.deepin.dde.control-center", "--", "-p", "display"};
-        QProcess::startDetached("dde-am", args);
+        auto *activation = new ds::XdgActivation(this);
+        connect(activation, &ds::XdgActivation::tokenReady, this, [this, activation](const QString &token) {
+            QStringList args {"--by-user", "org.deepin.dde.control-center"};
+            if (!token.isEmpty())
+                args << "-e" << "XDG_ACTIVATION_TOKEN=" + token;
+            args << "--" << "-p" << "display";
+            QProcess::startDetached("dde-am", args);
+            activation->deleteLater();
+        }, Qt::SingleShotConnection);
+        activation->requestToken();
 
         Q_EMIT requestHideApplet();
     }

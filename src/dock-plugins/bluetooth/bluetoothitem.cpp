@@ -12,6 +12,7 @@
 
 
 #include <DApplication>
+#include <dde-shell/xdgactivation.h>
 #include <DGuiApplicationHelper>
 
 #include <QPainter>
@@ -127,8 +128,16 @@ void BluetoothItem::invokeMenuItem(const QString menuId, const bool checked)
         }
         m_applet->setAdapterPowered(!m_adapterPowered);
     } else if (menuId == SETTINGS) {
-        QStringList args {"--by-user", "org.deepin.dde.control-center", "--", "-p", "device/bluetooth"};
-        QProcess::startDetached("dde-am", args);
+        auto *activation = new ds::XdgActivation(this);
+        connect(activation, &ds::XdgActivation::tokenReady, this, [this, activation](const QString &token) {
+            QStringList args {"--by-user", "org.deepin.dde.control-center"};
+            if (!token.isEmpty())
+                args << "-e" << "XDG_ACTIVATION_TOKEN=" + token;
+            args << "--" << "-p" << "device/bluetooth";
+            QProcess::startDetached("dde-am", args);
+            activation->deleteLater();
+        }, Qt::SingleShotConnection);
+        activation->requestToken();
         Q_EMIT requestHideApplet();
     }
 }
