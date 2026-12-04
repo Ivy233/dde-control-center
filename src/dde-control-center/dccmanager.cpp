@@ -627,7 +627,20 @@ void DccManager::show()
     if (!m_showLoadPage && !m_activeObject) {
         return;
     }
-    if (w->windowStates() == Qt::WindowMinimized || !w->isVisible()) {
+    if (!m_showLoadPage) {
+        // On Wayland/Treeland, windowStates() and isVisible() are unreliable,
+        // and requestActivate() fails without an XDG activation token.  The
+        // left-click quick-panel path works because JumpSettingButton passes
+        // such a token via dde-am, but the right-click tray menu path does
+        // not.  Force surface recreation by hiding then showing the window
+        // so the compositor grants focus to the newly created surface, which
+        // is the same mechanism that makes toggle() work.
+        w->setVisible(false);
+        if (m_dconfig->value(MaximizedConfig, false).toBool())
+            w->showMaximized();
+        else
+            w->showNormal();
+    } else if (w->windowStates() == Qt::WindowMinimized || !w->isVisible()) {
         if (m_dconfig->value(MaximizedConfig, false).toBool())
             w->showMaximized();
         else
