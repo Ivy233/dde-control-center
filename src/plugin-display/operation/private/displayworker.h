@@ -146,6 +146,11 @@ private:
 
     void screenAdded(QScreen *screen);
     void screenRemoved(QScreen *screen);
+    // Destroys and recreates all Wayland wallpaper objects so the compositor
+    // re-sends the current wallpaper state via the changed event. Needed
+    // because treeland does not broadcast changed events across separate
+    // treeland_wallpaper_v1 objects when another client changes the wallpaper.
+    void refreshWallpaperFromWayland();
 
     void updateControl();
     // Marks a control as usable once the compositor reports a live value on

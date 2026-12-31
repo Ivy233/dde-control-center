@@ -97,6 +97,24 @@ DisplayWorker::DisplayWorker(DisplayModel *model, QObject *parent, bool isSync)
 
     if (WQt::Utils::isTreeland()) {
         QMetaObject::invokeMethod(this, "initTreeland", Qt::QueuedConnection);
+        // Treeland's wallpaper protocol does not broadcast changed events to
+        // other treeland_wallpaper_v1 objects when one client sets the
+        // wallpaper, so the Display module never learns about changes made by
+        // the Personalization module. Watch treeland's wallpaper DConfig
+        // (visibility: public) and recreate the Wayland wallpaper objects to
+        // force the compositor to re-send the current state.
+        auto *treelandDConfig = DTK_CORE_NAMESPACE::DConfig::create(
+            "org.deepin.dde.treeland", QStringLiteral("org.deepin.dde.treeland.user"), QString(), this);
+        if (treelandDConfig && treelandDConfig->isValid()) {
+            connect(treelandDConfig, &DTK_CORE_NAMESPACE::DConfig::valueChanged, this,
+                    [this](const QString &key) {
+                        if (key == QStringLiteral("wallpaperConfig")) {
+                            refreshWallpaperFromWayland();
+                        }
+                    });
+        } else {
+            qCWarning(DdcDisplayWorker) << "Failed to create treeland wallpaper DConfig watcher";
+        }
     } else {
         connect(m_displayInter, &DisplayDBusProxy::WallpaperURlsChanged, this, &DisplayWorker::updateWallpaper);
         connect(m_displayInter, &DisplayDBusProxy::WorkspaceSwitched, this, &DisplayWorker::updateWallpaper);
@@ -484,6 +502,24 @@ void DisplayWorker::updateWallpaperFromWayland()
 {
     for (auto *screen : QGuiApplication::screens())
         ensureWallpaperContext(screen);
+}
+
+void DisplayWorker::refreshWallpaperFromWayland()
+{
+    if (!m_wallpaperMgr || !m_wallpaperMgr->isActive())
+        return;
+    if (m_pendingSwitch.active || m_model->switching())
+        return;
+
+    for (auto *screen : QGuiApplication::screens()) {
+        auto *output = m_screen_outputs.value(screen);
+        if (!output || !WQt::Utils::isOutputAlive(output))
+            continue;
+        // Destroy and recreate the treeland_wallpaper_v1 object so the
+        // compositor re-sends the current wallpaper via sendChanged().
+        m_wallpaperMgr->removeWallpaper(output);
+        ensureWallpaperContext(screen);
+    }
 }
 
 void DisplayWorker::ensureWallpaperContext(QScreen *screen)
